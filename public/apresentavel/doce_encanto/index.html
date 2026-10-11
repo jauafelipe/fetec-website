@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff7f2">
+  <meta name="description" content="Doce Encanto — bolos, brigadeiros e doces artesanais feitos com carinho.">
+  <title>Doce Encanto | Doceria artesanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="announcement">Feito à mão, com carinho em cada detalhe <span>♡</span></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Doce Encanto — início">
+      <span class="brand-mark">✿</span>
+      <span><strong>doce encanto</strong><small>DOCERIA ARTESANAL</small></span>
+    </a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+    <nav class="nav">
+      <a href="#inicio">Início</a>
+      <a href="#doces">Nossos doces</a>
+      <a href="#sobre">Nossa história</a>
+      <a href="#contato">Contato</a>
+    </nav>
+    <a class="header-cta" href="#doces">Escolha seu doce <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i> PEQUENOS DOCES, GRANDES MOMENTOS</span>
+        <h1>Um carinho em forma de <em>doce.</em></h1>
+        <p>Bolos delicados, brigadeiros irresistíveis e momentos que merecem ser lembrados. Tudo feito artesanalmente para adoçar o seu dia.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#doces">Descobrir sabores <span>→</span></a>
+          <a class="text-link" href="#sobre">Conheça a doceria <span>↗</span></a>
+        </div>
+        <div class="hero-note"><span class="note-icon">♡</span><span><strong>Feito com afeto</strong><small>Ingredientes escolhidos com cuidado</small></span></div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-photo" role="img" aria-label="Bolo artesanal decorado com morangos"></div>
+        <div class="floating-card"><span>✦</span><div><strong>Uma doce experiência</strong><small>Em cada pedacinho</small></div></div>
+        <div class="round-stamp">FEITO<br>COM AMOR<br><span>♡</span></div>
+      </div>
+      <div class="hero-bottom">DOCES ARTESANAIS <span>✦</span> MOMENTOS ESPECIAIS <span>✦</span> MUITO AMOR</div>
+    </section>
+
+    <section class="section favorites" id="doces">
+      <div class="section-heading">
+        <span class="eyebrow">UM PEDACINHO DE FELICIDADE</span>
+        <h2>Escolha seu próximo <em>favorito</em></h2>
+        <p>Preparados com carinho para deixar qualquer dia mais gostoso.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar doces">
+        <button class="filter active" data-filter="todos">Todos os doces</button>
+        <button class="filter" data-filter="bolos">Bolos</button>
+        <button class="filter" data-filter="docinhos">Docinhos</button>
+        <button class="filter" data-filter="presentes">Presentes</button>
+      </div>
+      <div class="product-grid">
+        <article class="product-card" data-category="bolos">
+          <div class="product-image image-cake"><span class="product-tag">Queridinho</span><button class="quick-add" data-product="Bolo de morango" data-price="89.90" aria-label="Adicionar Bolo de morango ao pedido">+</button></div>
+          <div class="product-info"><div><h3>Bolo de morango</h3><p>Massa fofinha, creme leve e morangos frescos.</p></div><strong>R$ 89,90</strong></div>
+        </article>
+        <article class="product-card" data-category="docinhos">
+          <div class="product-image image-brigadeiro"><button class="quick-add" data-product="Brigadeiros gourmet" data-price="34.90" aria-label="Adicionar Brigadeiros gourmet ao pedido">+</button></div>
+          <div class="product-info"><div><h3>Brigadeiros gourmet</h3><p>Chocolate intenso com acabamento delicado.</p></div><strong>R$ 34,90 <small>/ caixa</small></strong></div>
+        </article>
+        <article class="product-card" data-category="bolos">
+          <div class="product-image image-cupcake"><span class="product-tag">Novidade</span><button class="quick-add" data-product="Cupcakes especiais" data-price="12.00" aria-label="Adicionar Cupcakes especiais ao pedido">+</button></div>
+          <div class="product-info"><div><h3>Cupcakes especiais</h3><p>Pequenos, delicados e cheios de sabor.</p></div><strong>R$ 12,00 <small>/ un.</small></strong></div>
+        </article>
+        <article class="product-card" data-category="presentes">
+          <div class="product-image image-gift"><button class="quick-add" data-product="Caixa presenteável" data-price="59.90" aria-label="Adicionar Caixa presenteável ao pedido">+</button></div>
+          <div class="product-info"><div><h3>Caixa presenteável</h3><p>Uma surpresa doce para alguém especial.</p></div><strong>R$ 59,90</strong></div>
+        </article>
+      </div>
+      <p class="demo-note">* Valores ilustrativos para demonstração do site. Consulte disponibilidade e preços reais.</p>
+    </section>
+
+    <section class="story" id="sobre">
+      <div class="story-image" role="img" aria-label="Doces artesanais preparados com carinho"></div>
+      <div class="story-copy">
+        <span class="eyebrow">NOSSA DOCE ESSÊNCIA</span>
+        <h2>Mais que doces, criamos <em>memórias.</em></h2>
+        <p>Acreditamos que os melhores momentos moram nos pequenos detalhes: uma fatia de bolo compartilhada, um presente inesperado ou aquele docinho depois de um dia cheio.</p>
+        <p>Por isso, cada receita da Doce Encanto é pensada para levar sabor, delicadeza e afeto à sua mesa.</p>
+        <a class="button button-dark" href="#contato">Vamos adoçar seu dia? <span>→</span></a>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <span class="quote-heart">♡</span>
+      <blockquote>“A vida fica mais bonita quando a gente divide algo doce.”</blockquote>
+      <p>COM AMOR, DA NOSSA COZINHA PARA VOCÊ</p>
+    </section>
+
+    <section class="contact" id="contato">
+      <div><span class="eyebrow">SEU MOMENTO MERECE</span><h2>Vamos preparar algo <em>especial?</em></h2><p>Conte para a gente o que você está imaginando. Será um prazer fazer parte do seu momento.</p></div>
+      <a class="button button-primary" id="order-button" href="#">Fazer uma encomenda <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <a class="brand footer-brand" href="#inicio"><span class="brand-mark">✿</span><span><strong>doce encanto</strong><small>DOCERIA ARTESANAL</small></span></a>
+    <p>Um toque de doçura em cada momento.</p>
+    <div class="footer-bottom"><span>© <span id="year"></span> Doce Encanto. Projeto demonstrativo.</span><a href="#inicio">Voltar ao topo ↑</a></div>
+    <div class="portfolio-credit">Projeto conceitual desenvolvido para portfólio • FETEC Solutions</div>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite"></div>
+  <button class="cart-fab" aria-label="Ver pedido">♡ <span class="cart-count">0</span></button>
+  <dialog class="cart-dialog">
+    <div class="dialog-head"><div><span class="eyebrow">SEU MOMENTO DOCE</span><h2>Seu pedido</h2></div><button class="close-dialog" aria-label="Fechar">×</button></div>
+    <div class="cart-items"></div>
+    <div class="cart-total"><span>Total ilustrativo</span><strong>R$ 0,00</strong></div>
+    <p class="cart-disclaimer">Este é um carrinho demonstrativo. Para receber pedidos reais, configure o número de WhatsApp no arquivo <code>script.js</code>.</p>
+    <button class="button button-primary checkout-button">Continuar pelo WhatsApp ↗</button>
+  </dialog>
+</body>
+</html>

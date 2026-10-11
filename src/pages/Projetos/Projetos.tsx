@@ -57,6 +57,14 @@ const projetos = [
         descricao:
             "Plataforma completa para agendamento de consultas e exames.",
         arquivo: "/apresentavel/site-agendamento-medico/index.html"
+    }
+    ,{
+        imagem: "./doceria.png",
+        categoria: "E-commerce",
+        titulo: "Loja Virtual de Doceria",
+        descricao:
+            "Site de e-commerce para venda de produtos de doceria artesanal.",
+        arquivo: "/apresentavel/doce_encanto/index.html"
     },
     
 
