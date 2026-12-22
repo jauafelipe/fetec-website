@@ -1,63 +1,83 @@
-/* Container pai fixo no topo da tela */
-/* Wrapper principal fixo no topo e centralizado na tela */
+/* Header fixo em cápsula de vidro, centralizado */
 .header-wrapper {
   position: fixed;
   top: 0;
-  left: 50%; /* 👈 Empurra o ponto inicial para o centro da tela */
-  transform: translateX(-50%); /* 👈 Puxa metade da própria largura de volta para centralizar perfeitamente */
+  left: 50%;
+  transform: translateX(-50%);
   width: 100%;
-  max-width: 1300px; /* 👈 Limita a largura do wrapper ao mesmo tamanho do Hero */
+  max-width: 1300px;
   padding: 0 24px;
   z-index: 1000;
   box-sizing: border-box;
 }
 
-/* Navbar interna em cápsula */
 .navbar {
   width: 100%;
   margin-top: 18px;
   height: 70px;
-  padding: 0 28px;
-
+  padding: 0 14px 0 22px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-
+  gap: 20px;
   border-radius: 20px;
   background: var(--glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   border: 1px solid var(--border-color);
-
-  transition: all 0.35s ease;
+  box-shadow: 0 12px 36px var(--shadow-color);
+  transition: margin 0.35s ease, background 0.35s ease, border-color 0.35s ease,
+    box-shadow 0.35s ease;
   box-sizing: border-box;
 }
 
-/* Estado com scroll */
 .navbar.scrolled {
   margin-top: 10px;
   background: var(--glass-solid);
   border-color: var(--border-strong);
-  box-shadow: 0 10px 30px var(--shadow-color);
+  box-shadow: 0 16px 44px var(--shadow-color);
 }
-/* Logo */
+
+/* Logo + nome */
 .logo-container {
   display: flex;
   align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
 }
 
 .logo {
-  height: 42px;
-  width: auto;
-  object-fit: contain;
+  height: 44px;
+  width: 44px;
+  object-fit: cover;
   border-radius: 50%;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 0 3px rgba(20, 224, 200, 0.12), 0 6px 18px var(--shadow-color);
 }
 
-/* Lista de Navegação */
+.logo-name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--text-h);
+  line-height: 1;
+}
+
+.logo-name em {
+  font-style: normal;
+  background: var(--grad-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* Navegação */
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 36px;
+  gap: 8px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -67,53 +87,50 @@
   position: relative;
 }
 
-.nav-menu li a {
-  text-decoration: none;
+.nav-menu li > a:not(.btn-cta) {
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 999px;
   color: var(--text-muted);
   font-size: 0.95rem;
   font-weight: 500;
-  transition: color 0.3s ease;
+  transition: color 0.25s ease, background 0.25s ease;
 }
 
-.nav-menu li a:hover {
+.nav-menu li > a:not(.btn-cta):hover {
   color: var(--text);
+  background: var(--bg-card-alt);
 }
 
-/* Animação da linha no hover do link */
-.nav-menu li::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -6px;
-  transform: translateX(-50%);
-  width: 0;
-  height: 2px;
-  background: var(--text);
-  border-radius: 2px;
-  transition: width 0.3s ease;
+.nav-menu li > a.active {
+  color: var(--text-h);
+  background: var(--bg-card-alt);
+  box-shadow: inset 0 0 0 1px var(--border-color);
 }
 
-.nav-menu li:hover::after {
-  width: 100%;
-}
-
-/* Botão de Ação (Solicitar Orçamento) */
+/* Botão de ação */
 .btn-cta {
-  padding: 10px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 22px;
   border: none;
-  border-radius: 12px;
-  background: var(--btn-bg);
-  color: var(--btn-text);
+  border-radius: 13px;
+  background: var(--grad-btn);
+  color: #ffffff;
+  font-family: var(--font-display);
   font-size: 0.9rem;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px var(--glow-blue);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+  white-space: nowrap;
 }
 
 .btn-cta:hover {
   transform: translateY(-2px);
-  background: var(--btn-bg-hover);
-  box-shadow: 0 4px 12px var(--shadow-color);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 30px var(--glow-blue), 0 4px 14px var(--glow-teal);
 }
 
 .mobile-cta,
@@ -123,8 +140,13 @@
 
 .menu-toggle {
   display: none;
-  background: none;
-  border: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
   color: var(--text);
   cursor: pointer;
 }
@@ -135,68 +157,75 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 40px;
-  height: 40px;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
   border: 1px solid var(--border-color);
   border-radius: 12px;
   background: transparent;
-  color: var(--text);
+  color: var(--text-dim);
   font-family: inherit;
   font-size: 0.85rem;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease,
+    border-color 0.25s ease;
 }
 
 .theme-toggle:hover {
   background: var(--bg-card-alt);
+  color: var(--brand-teal);
+  border-color: var(--border-strong);
   transform: translateY(-1px);
 }
 
-/* RESPONSIVIDADE */
+/* Responsividade */
 @media (max-width: 900px) {
   .header-wrapper {
-    padding: 0 16px;
+    padding: 0 14px;
   }
 
   .navbar {
-    height: 65px;
-    padding: 0 20px;
-    position: relative; /* 👈 GARANTE que o menu mobile se alinhe perfeitamente por esta navbar */
+    height: 64px;
+    padding: 0 12px 0 16px;
+    position: relative;
   }
 
   .menu-toggle {
-    display: block;
+    display: flex;
   }
 
   .nav-cta {
     display: none;
   }
 
-  /* Dropdown do Menu Mobile Centralizado */
+  /* No mobile o botão de tema vive dentro do menu */
+  .navbar > .theme-toggle {
+    display: none;
+  }
+
   .nav-menu {
     position: absolute;
-    top: calc(100% + 12px); /* 👈 Fica logo abaixo da navbar com um pequeno espaçamento */
+    top: calc(100% + 10px);
     left: 0;
     right: 0;
-    width: 100%; /* 👈 Força a largura total da navbar */
-    box-sizing: border-box; /* 👈 Impede que paddings empurrem para a direita */
-
-    background: var(--navbar-bg);
-    border: 1px solid var(--border-color);
+    width: 100%;
+    box-sizing: border-box;
+    background: var(--glass-solid);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-strong);
     border-radius: 18px;
-
     display: flex;
     flex-direction: column;
-    align-items: center; /* 👈 Centraliza os links/textos internamente */
+    align-items: stretch;
     text-align: center;
-    padding: 24px;
-    gap: 20px;
-
+    padding: 18px;
+    gap: 6px;
     opacity: 0;
     pointer-events: none;
     transform: translateY(-10px);
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 24px 50px var(--shadow-color);
   }
 
   .nav-menu.open {
@@ -205,19 +234,29 @@
     transform: translateY(0);
   }
 
+  .nav-menu li > a:not(.btn-cta) {
+    display: block;
+    padding: 13px;
+    font-size: 1rem;
+  }
+
   .mobile-cta {
     display: block;
-    width: 100%;
     margin-top: 10px;
   }
 
   .mobile-cta .btn-cta {
     width: 100%;
+    padding: 14px;
+  }
+
+  .mobile-theme-toggle {
+    display: block;
   }
 
   .mobile-theme-toggle .theme-toggle {
     width: 100%;
     height: auto;
-    padding: 10px;
+    padding: 12px;
   }
 }

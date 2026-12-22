@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="FeTect">
+  <defs>
+    <linearGradient id="brand" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#14e0c8"/>
+      <stop offset="100%" stop-color="#2e7cf6"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="65%">
+      <stop offset="0%" stop-color="#123a7a" stop-opacity="0.9"/>
+      <stop offset="55%" stop-color="#0a1c3f" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#050d1f" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="512" height="512" fill="#050d1f"/>
+  <rect width="512" height="512" fill="url(#glow)"/>
+  <!-- circuit traces -->
+  <g fill="none" stroke="url(#brand)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <path d="M392 142 H430 V196"/>
+    <path d="M356 256 H404 V310"/>
+    <path d="M196 404 V438 H268"/>
+  </g>
+  <!-- geometric F -->
+  <path fill="url(#brand)" d="M168 404 V108 H392 V176 H240 V224 H356 V292 H240 V404 Z"/>
+  <!-- circuit nodes -->
+  <g fill="#050d1f" stroke="url(#brand)" stroke-width="11">
+    <circle cx="392" cy="142" r="17"/>
+    <circle cx="356" cy="256" r="15"/>
+    <circle cx="196" cy="404" r="15"/>
+    <circle cx="430" cy="210" r="11"/>
+    <circle cx="404" cy="324" r="11"/>
+    <circle cx="282" cy="438" r="11"/>
+  </g>
+  <g fill="#14e0c8">
+    <circle cx="392" cy="142" r="5"/>
+    <circle cx="356" cy="256" r="4.5"/>
+    <circle cx="196" cy="404" r="4.5"/>
+  </g>
+</svg>

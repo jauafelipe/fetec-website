@@ -1,243 +1,141 @@
+/* Serviços (Home) — cards com gradiente da marca e hover elevado */
 .services {
     max-width: 1300px;
-    margin: 120px auto;
-    padding: 0 24px;
+    margin: 40px auto 0;
+    padding: 70px 24px 30px;
 }
-
-/* =========================
-   HEADER
-========================= */
 
 .services-header {
     text-align: center;
-    margin-bottom: 70px;
+    margin-bottom: 64px;
 }
 
 .services-header span {
     display: inline-block;
-
-    color: var(--fetec-blue-light);
-
-    letter-spacing: 2px;
-    font-size: 0.9rem;
-    font-weight: 600;
-
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--glass);
+    color: var(--brand-teal);
+    letter-spacing: 2.5px;
+    font-size: 0.78rem;
+    font-weight: 700;
     text-transform: uppercase;
 }
 
 .services-header h2 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    color: var(--text);
-
-    margin: 18px 0;
-
-
-    letter-spacing: -1px;
-}
-
-.services-header h2 span {
-
-    letter-spacing: normal;
+    font-size: clamp(2.1rem, 4.6vw, 3.3rem);
+    font-weight: 800;
+    margin: 22px 0 18px;
 }
 
 .services-header p {
-    max-width: 700px;
+    max-width: 680px;
     color: var(--text-muted);
     margin: auto;
-
-
-    line-height: 1.8;
+    line-height: 1.75;
+    font-size: 1.05rem;
 }
-
-/* =========================
-   GRID
-========================= */
 
 .services-grid {
     display: grid;
-
-    grid-template-columns:
-        repeat(auto-fit, minmax(320px, 1fr));
-
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 26px;
 }
-
-/* =========================
-   CARD
-========================= */
 
 .service-card {
     position: relative;
-
-    background: var(--fetec-card);
-
-    border:
-        1px solid var(--fetec-border);
-
-    border-radius: 20px;
-
-    padding: 35px;
-
+    background: var(--card-gradient), var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 22px;
+    padding: 36px 32px;
     overflow: hidden;
-
-    transition:
-        transform 0.35s ease,
-        border-color 0.35s ease,
+    transition: transform 0.35s ease, border-color 0.35s ease,
         box-shadow 0.35s ease;
 }
 
-/* brilho azul no topo */
-
+/* Fio de luz teal→azul no topo, acende no hover */
 .service-card::before {
     content: "";
-
     position: absolute;
-
     top: 0;
     left: 0;
-
     width: 100%;
-    height: 2px;
-
-    background:
-        linear-gradient(
-            90deg,
-            transparent,
-            var(--fetec-blue),
-            transparent
-        );
-
+    height: 3px;
+    background: var(--grad-brand);
     opacity: 0;
-
     transition: opacity 0.35s ease;
 }
 
 .service-card:hover {
     transform: translateY(-8px);
-
-    border-color:
-        rgba(0, 102, 255, 0.4);
-
-    box-shadow:
-        0 20px 50px var(--shadow-color),
-        0 0 35px rgba(0, 102, 255, 0.08);
+    border-color: var(--border-strong);
+    box-shadow: 0 26px 56px var(--shadow-color), 0 0 40px var(--glow-blue);
 }
 
 .service-card:hover::before {
     opacity: 1;
 }
 
-/* =========================
-   ÍCONE
-========================= */
-
 .service-icon {
-    width: 65px;
-    height: 65px;
-
+    width: 64px;
+    height: 64px;
     display: flex;
-
     justify-content: center;
     align-items: center;
-
-    border-radius: 16px;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(0, 102, 255, 0.18),
-            rgba(0, 71, 179, 0.08)
-        );
-
-    border:
-        1px solid rgba(0, 102, 255, 0.25);
-
-    color: var(--fetec-blue-light);
-
-    font-size: 28px;
-
-    margin-bottom: 25px;
-
-    box-shadow:
-        0 0 25px rgba(0, 102, 255, 0.08);
-
-    transition:
-        transform 0.3s ease,
-        background 0.3s ease;
+    border-radius: 17px;
+    background: linear-gradient(140deg, rgba(20, 224, 200, 0.16), rgba(46, 124, 246, 0.14));
+    border: 1px solid var(--border-strong);
+    color: var(--brand-teal);
+    font-size: 27px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 26px var(--shadow-color);
+    transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease;
 }
 
 .service-card:hover .service-icon {
-    transform: scale(1.05);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(0, 102, 255, 0.28),
-            rgba(0, 71, 179, 0.12)
-        );
+    transform: translateY(-3px) scale(1.05);
+    background: var(--grad-btn);
+    color: #ffffff;
 }
 
-/* =========================
-   TEXTO
-========================= */
-
 .service-card h3 {
-    font-size: 1.4rem;
-
-    margin-bottom: 14px;
-
-    color: var(--fetec-white);
+    font-size: 1.32rem;
+    font-weight: 700;
+    margin-bottom: 12px;
 }
 
 .service-card p {
-    color: var(--fetec-muted);
-
-    line-height: 1.8;
+    color: var(--text-muted);
+    line-height: 1.75;
 }
 
-/* =========================
-   RESPONSIVO
-========================= */
-
 @media (max-width: 768px) {
-
     .services {
-        margin: 80px auto;
-        padding: 0 20px;
+        padding: 50px 20px 20px;
     }
 
     .services-header {
-        margin-bottom: 50px;
-    }
-
-    .services-header h2 {
-        font-size: 2.3rem;
+        margin-bottom: 46px;
     }
 
     .service-card {
-        padding: 28px;
+        padding: 30px 26px;
     }
-
 }
 
 @media (max-width: 500px) {
-
     .services {
-        padding: 0 16px;
+        padding-inline: 16px;
     }
 
     .services-grid {
         grid-template-columns: 1fr;
     }
 
-    .service-card {
-        padding: 25px;
-    }
-
     .service-icon {
-        width: 58px;
-        height: 58px;
-        font-size: 25px;
+        width: 56px;
+        height: 56px;
+        font-size: 24px;
     }
-
 }

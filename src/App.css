@@ -1,94 +1,178 @@
-/* ===== TEMA ===== */
+/* ============================================================
+   FeTect — identidade visual
+   Azul-marinho escuro + verde-água (teal) + azul elétrico,
+   mesma linha usada nas redes sociais da empresa.
+   ============================================================ */
 :root {
     /* Tema escuro (padrão) */
-    --bg: #0B0B0B;
-    --bg-soft: #141414;
-    --bg-card: #161616;
-    --bg-card-alt: #1d1d1d;
-    --bg-elevated: #1f1f1f;
-    --bg-input: #121316;
-    --text: #ffffff;
-    --text-muted: #a1a1aa;
-    --text-dim: #d9d9d9;
-    --text-h: #f3f4f6;
-    --text-on-light: #111111;
-    --border-color: rgba(255, 255, 255, 0.08);
-    --border-strong: rgba(255, 255, 255, 0.12);
-    --btn-bg: #2E7CF6;
-    --btn-bg-hover: #4d94ff;
+    --bg: #050d1f;
+    --bg-soft: #081630;
+    --bg-card: #0a1c3d;
+    --bg-card-alt: #0e2450;
+    --bg-elevated: #10295a;
+    --bg-input: #07142c;
+    --text: #f2f7ff;
+    --text-muted: #9db4d4;
+    --text-dim: #cfdef2;
+    --text-h: #ffffff;
+    --text-on-light: #06122b;
+    --border-color: rgba(120, 180, 255, 0.14);
+    --border-strong: rgba(120, 190, 255, 0.32);
+    --btn-bg: #1f6ff2;
+    --btn-bg-hover: #2e7cf6;
     --btn-text: #ffffff;
-    --shadow-color: rgba(0, 0, 0, 0.5);
-    --glass: rgba(18, 19, 22, 0.65);
-    --glass-solid: rgba(14, 15, 17, 0.9);
-    --navbar-bg: #121316;
+    --shadow-color: rgba(2, 6, 18, 0.55);
+    --glass: rgba(7, 20, 44, 0.66);
+    --glass-solid: rgba(6, 17, 38, 0.92);
+    --navbar-bg: #07142c;
+
+    /* Cores da marca */
+    --brand-navy: #050d1f;
+    --brand-teal: #14e0c8;
+    --brand-blue: #2e7cf6;
+    --brand-blue-light: #6aa5ff;
+    --grad-brand: linear-gradient(120deg, #14e0c8 0%, #2e7cf6 100%);
+    --grad-btn: linear-gradient(120deg, #0fbfa9 0%, #1f6ff2 100%);
+    --glow-teal: rgba(20, 224, 200, 0.35);
+    --glow-blue: rgba(46, 124, 246, 0.4);
+    --card-gradient: linear-gradient(160deg, rgba(20, 224, 200, 0.05), rgba(46, 124, 246, 0.04) 45%, transparent 75%);
+    --hero-glow:
+        radial-gradient(720px 460px at 85% -5%, rgba(46, 124, 246, 0.28), transparent 65%),
+        radial-gradient(640px 420px at -10% 18%, rgba(20, 224, 200, 0.16), transparent 65%);
 
     /* Aliases usados por componentes (mantidos p/ compatibilidade) */
-    --fetec-blue: #2E7CF6;
-    --fetec-blue-light: #6aa5ff;
+    --fetec-blue: var(--brand-blue);
+    --fetec-blue-light: var(--brand-blue-light);
     --fetec-card: var(--bg-card);
     --fetec-border: var(--border-color);
     --fetec-white: var(--text);
     --fetec-muted: var(--text-muted);
+
+    --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Montserrat", "Inter", system-ui, sans-serif;
 }
 
 [data-theme="light"] {
-    --bg: #f5f5f7;
+    --bg: #f2f7fc;
     --bg-soft: #ffffff;
     --bg-card: #ffffff;
-    --bg-card-alt: #f0f0f3;
+    --bg-card-alt: #e8f1fa;
     --bg-elevated: #ffffff;
     --bg-input: #ffffff;
-    --text: #111111;
-    --text-muted: #55555f;
-    --text-dim: #33333a;
-    --text-h: #08060d;
+    --text: #0a1a38;
+    --text-muted: #4c6285;
+    --text-dim: #24395c;
+    --text-h: #050d1f;
     --text-on-light: #ffffff;
-    --border-color: rgba(0, 0, 0, 0.1);
-    --border-strong: rgba(0, 0, 0, 0.16);
-    --btn-bg: #2E7CF6;
-    --btn-bg-hover: #1d5fd6;
+    --border-color: rgba(10, 40, 90, 0.12);
+    --border-strong: rgba(10, 60, 140, 0.3);
+    --btn-bg: #1f6ff2;
+    --btn-bg-hover: #1559c9;
     --btn-text: #ffffff;
-    --shadow-color: rgba(0, 0, 0, 0.15);
-    --glass: rgba(255, 255, 255, 0.75);
-    --glass-solid: rgba(255, 255, 255, 0.92);
+    --shadow-color: rgba(8, 30, 70, 0.16);
+    --glass: rgba(255, 255, 255, 0.78);
+    --glass-solid: rgba(255, 255, 255, 0.94);
     --navbar-bg: #ffffff;
 
-    /* Aliases usados por componentes (mantidos p/ compatibilidade) */
-    --fetec-blue: #1d5fd6;
-    --fetec-blue-light: #2E7CF6;
+    --brand-teal: #0a9c8a;
+    --brand-blue: #1f6ff2;
+    --brand-blue-light: #1f6ff2;
+    --grad-brand: linear-gradient(120deg, #0a9c8a 0%, #1f6ff2 100%);
+    --glow-teal: rgba(10, 156, 138, 0.25);
+    --glow-blue: rgba(31, 111, 242, 0.28);
+    --card-gradient: linear-gradient(160deg, rgba(10, 156, 138, 0.06), rgba(31, 111, 242, 0.04) 45%, transparent 75%);
+    --hero-glow:
+        radial-gradient(720px 460px at 85% -5%, rgba(46, 124, 246, 0.16), transparent 65%),
+        radial-gradient(640px 420px at -10% 18%, rgba(20, 224, 200, 0.14), transparent 65%);
+
+    --fetec-blue: var(--brand-blue);
+    --fetec-blue-light: var(--brand-blue-light);
     --fetec-card: var(--bg-card);
     --fetec-border: var(--border-color);
     --fetec-white: var(--text);
     --fetec-muted: var(--text-muted);
 }
 
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-html{
-    scroll-behavior:smooth;
+html {
+    scroll-behavior: smooth;
 }
 
-body{
-    font-family:"Poppins",sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    overflow-x:hidden;
-    transition: background 0.3s ease, color 0.3s ease;
+body {
+    font-family: var(--font-body);
+    background: var(--bg);
+    background-image: var(--hero-glow);
+    background-repeat: no-repeat;
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-#root{
-    min-height:100vh;
+#root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-a{
-    text-decoration:none;
-    color:inherit;
+main, section {
+    width: 100%;
 }
 
-ul{
-    list-style:none;
+h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: var(--text-h);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+::selection {
+    background: var(--brand-teal);
+    color: #04231e;
+}
+
+:focus-visible {
+    outline: 2px solid var(--brand-teal);
+    outline-offset: 3px;
+    border-radius: 6px;
+}
+
+/* Barra de rolagem discreta nas cores da marca */
+::-webkit-scrollbar {
+    width: 10px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--bg-elevated);
+    border-radius: 999px;
+    border: 2px solid var(--bg);
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-blue);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

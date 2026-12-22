@@ -1,393 +1,267 @@
+/* Página de Serviços — seletores escopados em .services-page para
+   não colidir com os cards de serviços da Home (.service-card). */
 .services-page {
-
     width: 100%;
-    min-height: 100vh;
-
-
     color: var(--text);
 }
 
-/* ========================= */
-/* HERO */
-/* ========================= */
-
+/* Hero da página */
 .services-hero {
-
     max-width: 1300px;
-
     margin: auto;
-
-    padding: 180px 24px 120px;
-
+    padding: 190px 24px 90px;
     text-align: center;
 }
 
-.services-hero span {
-
+.services-hero > span {
     display: inline-block;
-
-    padding: 10px 18px;
-
-    border-radius: 30px;
-
-    background: var(--bg-soft);
-
-    border: 1px solid var(--border-color);
-
-    color: var(--text-dim);
-
-    margin-bottom: 25px;
-
-    letter-spacing: 1px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    border: 1px solid var(--border-strong);
+    background: var(--glass);
+    color: var(--brand-teal);
+    margin-bottom: 26px;
+    letter-spacing: 2.5px;
+    font-size: 0.78rem;
+    font-weight: 700;
 }
 
 .services-hero h1 {
-
-    font-size: clamp(3rem, 7vw, 5rem);
-
-    line-height: 1.1;
-    color:var(--text);
-    margin-bottom: 30px;
+    font-size: clamp(2.7rem, 6vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.08;
+    margin-bottom: 26px;
 }
 
 .services-hero p {
-
     max-width: 700px;
-
     margin: auto;
-
     color: var(--text-muted);
-
-    line-height: 1.8;
-
-    font-size: 18px;
+    line-height: 1.75;
+    font-size: 1.1rem;
 }
 
-.services-hero button {
-
-    margin-top: 45px;
-
-    display: inline-flex;
-
-    align-items: center;
-
-    gap: 12px;
-
-    padding: 18px 32px;
-
-    border: none;
-
-    border-radius: 14px;
-
-    background: var(--btn-bg);
-
-    color: var(--btn-text);
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: .3s;
+.services-hero .btn-primary {
+    margin-top: 44px;
 }
 
-.services-hero button:hover {
-
-    transform: translateY(-3px);
-
-    background: var(--btn-bg-hover);
-}
-
-/* ========================= */
-/* CARDS */
-/* ========================= */
-
-.services-grid {
-
+/* Cards */
+.services-page .services-grid {
     max-width: 1300px;
-
     margin: auto;
-
-    padding: 0 24px 120px;
-
+    padding: 10px 24px 40px;
     display: grid;
-
-    grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
-
-    gap: 28px;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 26px;
 }
 
-.service-card {
-
-    padding: 35px;
-
+.services-page .service-card {
+    position: relative;
+    padding: 36px 32px;
     border-radius: 22px;
-
-    background: var(--bg-soft);
-
+    background: var(--card-gradient), var(--bg-card);
     border: 1px solid var(--border-color);
-
-    transition: .35s;
+    overflow: hidden;
+    transition: transform 0.35s ease, border-color 0.35s ease,
+        box-shadow 0.35s ease;
 }
 
-.service-card:hover {
+.services-page .service-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--grad-brand);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
 
+.services-page .service-card:hover {
     transform: translateY(-8px);
-
     border-color: var(--border-strong);
+    box-shadow: 0 26px 56px var(--shadow-color), 0 0 40px var(--glow-blue);
 }
 
-.icon {
+.services-page .service-card:hover::before {
+    opacity: 1;
+}
 
-    width: 70px;
-
-    height: 70px;
-
+.services-page .icon {
+    width: 64px;
+    height: 64px;
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
-    font-size: 30px;
-
-    border-radius: 18px;
-
-    background: var(--bg-card-alt);
-
-    margin-bottom: 25px;
+    font-size: 27px;
+    border-radius: 17px;
+    background: linear-gradient(140deg, rgba(20, 224, 200, 0.16), rgba(46, 124, 246, 0.14));
+    border: 1px solid var(--border-strong);
+    color: var(--brand-teal);
+    margin-bottom: 24px;
+    box-shadow: 0 10px 26px var(--shadow-color);
+    transition: transform 0.3s ease, background 0.3s ease, color 0.3s ease;
 }
 
-.service-card h2 {
-
-    margin-bottom: 15px;
-
-    font-size: 1.5rem;
+.services-page .service-card:hover .icon {
+    transform: translateY(-3px) scale(1.05);
+    background: var(--grad-btn);
+    color: #ffffff;
 }
 
-.service-card p {
+.services-page .service-card h2 {
+    margin-bottom: 12px;
+    font-size: 1.32rem;
+    font-weight: 700;
+}
 
+.services-page .service-card p {
     color: var(--text-muted);
-
-    line-height: 1.8;
+    line-height: 1.75;
 }
 
-/* ========================= */
-/* PROCESSO */
-/* ========================= */
-
+/* Processo */
 .workflow {
-
     max-width: 1300px;
-
     margin: auto;
-
-    padding: 100px 24px;
+    padding: 90px 24px 30px;
 }
 
 .workflow h2 {
-
     text-align: center;
-
-    font-size: 3rem;
-    color:var(--text);
-
-    margin-bottom: 70px;
+    font-size: clamp(2rem, 4.4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 56px;
 }
 
 .steps {
-
     display: grid;
-
-    grid-template-columns: repeat(4,1fr);
-
-    gap: 25px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
 }
 
-.steps div {
-
-    background: var(--bg-soft);
-
+.steps > div {
+    position: relative;
+    background: var(--card-gradient), var(--bg-card);
     border: 1px solid var(--border-color);
-
     border-radius: 20px;
-
-    padding: 35px;
-
+    padding: 38px 26px;
     text-align: center;
-
-    transition: .3s;
+    transition: transform 0.3s ease, border-color 0.3s ease,
+        box-shadow 0.3s ease;
 }
 
-.steps div:hover {
-
+.steps > div:hover {
     transform: translateY(-6px);
+    border-color: var(--border-strong);
+    box-shadow: 0 22px 48px var(--shadow-color);
 }
 
 .steps span {
-
     display: inline-flex;
-
-    width: 65px;
-
-    height: 65px;
-
+    width: 62px;
+    height: 62px;
     justify-content: center;
-
     align-items: center;
-
     border-radius: 50%;
-
-    background: var(--btn-bg);
-
-    color: var(--btn-text);
-
-    font-size: 24px;
-
-    font-weight: bold;
-
+    background: var(--grad-btn);
+    color: #ffffff;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 800;
     margin-bottom: 20px;
+    box-shadow: 0 12px 28px var(--glow-blue);
 }
 
 .steps h3 {
-
-    font-size: 22px;
+    font-size: 1.2rem;
+    font-weight: 700;
 }
 
-/* ========================= */
-/* CTA */
-/* ========================= */
-
+/* CTA final (mesmo painel da Home) */
 .cta-service {
-
-    max-width: 1300px;
-
-    margin: 120px auto;
-
-    padding: 80px 30px;
-
-    border-radius: 30px;
-
-    background: var(--bg-soft);
-
-    border: 1px solid var(--border-color);
-
+    position: relative;
+    overflow: hidden;
+    max-width: 1252px;
+    margin: 90px auto 0;
+    padding: 80px 32px;
+    border-radius: 32px;
+    background:
+        radial-gradient(560px 300px at 12% -20%, rgba(20, 224, 200, 0.22), transparent 65%),
+        radial-gradient(620px 340px at 92% 115%, rgba(46, 124, 246, 0.3), transparent 65%),
+        linear-gradient(150deg, #0a1c3d, #050d1f 70%);
+    border: 1px solid var(--border-strong);
     text-align: center;
+    box-shadow: 0 34px 80px var(--shadow-color);
+}
+
+.cta-service::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: var(--grad-brand);
+    border-radius: 999px;
 }
 
 .cta-service h2 {
-
-    font-size: clamp(2.5rem,6vw,4rem);
-
-    margin-bottom: 25px;
+    font-size: clamp(2rem, 4.6vw, 3.2rem);
+    font-weight: 800;
+    margin-bottom: 20px;
+    color: #ffffff;
 }
 
 .cta-service p {
-
-    max-width: 650px;
-
-    margin: auto;
-
-    color: var(--text-muted);
-
-    line-height: 1.8;
-
-    margin-bottom: 40px;
+    max-width: 640px;
+    margin: 0 auto 40px;
+    color: #b9cde8;
+    line-height: 1.75;
+    font-size: 1.05rem;
 }
 
-.cta-service button {
-
-    padding: 18px 34px;
-
-    border: none;
-
-    border-radius: 14px;
-
-    background: var(--btn-bg);
-
-    color: var(--btn-text);
-
-    font-size: 16px;
-
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: .3s;
+@media (max-width: 992px) {
+    .steps {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
-.cta-service button:hover {
+@media (max-width: 768px) {
+    .services-hero {
+        padding: 150px 20px 70px;
+    }
 
-    transform: translateY(-3px);
+    .workflow {
+        padding: 70px 20px 10px;
+    }
 
-    background: var(--btn-bg-hover);
+    .cta-service {
+        margin: 70px 16px 0;
+        padding: 58px 24px;
+        border-radius: 26px;
+    }
 }
 
-/* ========================= */
-/* RESPONSIVO */
-/* ========================= */
-
-@media(max-width:992px){
-
-    .steps{
-
-        grid-template-columns: repeat(2,1fr);
-    }
-
-}
-
-@media(max-width:768px){
-
-    .services-hero{
-
-        padding: 150px 24px 80px;
-    }
-
-    .services-hero h1{
-
-        font-size: 2.8rem;
-    }
-
-    .workflow h2{
-
-        font-size: 2.3rem;
-    }
-
-    .steps{
-
+@media (max-width: 560px) {
+    .steps {
         grid-template-columns: 1fr;
     }
-
-    .cta-service{
-
-        margin: 80px 20px;
-    }
-
-    .cta-service h2{
-
-        font-size: 2.2rem;
-    }
-
 }
 
-@media(max-width:500px){
-
-    .services-grid{
-
+@media (max-width: 500px) {
+    .services-page .services-grid {
         grid-template-columns: 1fr;
+        padding-inline: 16px;
     }
 
-    .service-card{
-
-        padding: 28px;
+    .services-page .service-card {
+        padding: 30px 26px;
     }
 
-    .services-hero button,
-    .cta-service button{
-
+    .services-hero .btn-primary,
+    .cta-service .btn-primary {
         width: 100%;
-        justify-content: center;
     }
-
 }

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Cta.css";
-import { FaArrowRight } from "react-icons/fa6";
+import { FaArrowRight, FaWhatsapp } from "react-icons/fa6";
 
 export const Cta = () => {
     return (
@@ -31,9 +31,15 @@ export const Cta = () => {
                     <FaArrowRight />
                     </Link>
                    
-                    <Link to="/contato" className="btn-secondary">
+                    <a
+                        href="https://wa.me/5585991248809"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-secondary"
+                    >
+                        <FaWhatsapp />
                         Falar no WhatsApp
-                    </Link>
+                    </a>
 
                 </div>
 

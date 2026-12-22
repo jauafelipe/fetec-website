@@ -64,12 +64,10 @@ export default function Servicos() {
                     focados em desempenho, design e resultados.
                 </p>
 
-                <button className="btn-primary">
-                      <Link to="/contato" style={{ textDecoration: 'none', color: 'inherit' }}>
+                <Link to="/contato" className="btn-primary">
                     Solicitar orçamento
-                     </Link>
                     <FaArrowRight />
-                </button>
+                </Link>
               
 
             </section>
@@ -133,7 +131,15 @@ export default function Servicos() {
                     Vamos construir um projeto moderno e profissional para o seu negócio.
                 </p>
 
-                <button>Falar conosco</button>
+                <a
+                    href="https://wa.me/5585991248809"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-primary"
+                >
+                    Falar conosco
+                    <FaArrowRight />
+                </a>
 
             </section>
 

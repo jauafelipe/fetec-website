@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { FaMoon, FaSun } from "react-icons/fa";
 import { useTheme } from "../../hooks/useTheme";
@@ -22,23 +22,26 @@ export const Header = () => {
   return (
     <header className="header-wrapper">
       <nav className={`navbar ${scrolled ? "scrolled" : ""}`}>
-        <Link to="/" className="logo-container">
-          <img src="/logo.png" alt="Logo" className="logo" />
+        <Link to="/" className="logo-container" aria-label="FeTect — início">
+          <img src="/logo.svg" alt="Logo da FeTect" className="logo" />
+          <span className="logo-name">
+            Fe<em>Tect</em>
+          </span>
         </Link>
 
         {/* Links do Menu */}
         <ul className={`nav-menu ${menuOpen ? "open" : ""}`}>
           <li>
-            <Link to="/" onClick={() => setMenuOpen(false)}>Início</Link>
+            <NavLink to="/" end onClick={() => setMenuOpen(false)}>Início</NavLink>
           </li>
           <li>
-            <Link to="/servicos" onClick={() => setMenuOpen(false)}>Serviços</Link>
+            <NavLink to="/servicos" onClick={() => setMenuOpen(false)}>Serviços</NavLink>
           </li>
           <li>
-            <Link to="/projetos" onClick={() => setMenuOpen(false)}>Projetos</Link>
+            <NavLink to="/projetos" onClick={() => setMenuOpen(false)}>Projetos</NavLink>
           </li>
           <li>
-            <Link to="/contato" onClick={() => setMenuOpen(false)}>Contato</Link>
+            <NavLink to="/contato" onClick={() => setMenuOpen(false)}>Contato</NavLink>
           </li>
 
           {/* Botão duplicado apenas para visualização no menu mobile */}

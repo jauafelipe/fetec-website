@@ -1,15 +1,34 @@
+/* CTA final — painel azul-marinho com brilho da marca */
 .cta {
     max-width: 1300px;
-    margin: 120px auto;
+    margin: 90px auto 0;
     padding: 0 24px;
 }
 
 .cta-card {
-    background: var(--bg-soft);
-    border: 1px solid var(--border-color);
-    border-radius: 30px;
-    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(560px 300px at 12% -20%, rgba(20, 224, 200, 0.22), transparent 65%),
+        radial-gradient(620px 340px at 92% 115%, rgba(46, 124, 246, 0.3), transparent 65%),
+        linear-gradient(150deg, #0a1c3d, #050d1f 70%);
+    border: 1px solid var(--border-strong);
+    border-radius: 32px;
+    padding: 84px 40px;
     text-align: center;
+    box-shadow: 0 34px 80px var(--shadow-color);
+}
+
+/* Fio de luz no topo do painel */
+.cta-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: var(--grad-brand);
+    border-radius: 999px;
 }
 
 .cta-badge {
@@ -17,63 +36,69 @@
     align-items: center;
     padding: 8px 18px;
     border-radius: 999px;
-    border: 1px solid var(--border-color);
-    background: var(--bg-card);
-    color: var(--text-dim);
-    font-size: 0.9rem;
-    margin-bottom: 25px;
+    border: 1px solid rgba(120, 190, 255, 0.35);
+    background: rgba(10, 28, 61, 0.65);
+    color: #14e0c8;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 26px;
 }
 
 .cta-card h2 {
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-size: clamp(2.1rem, 4.8vw, 3.4rem);
+    font-weight: 800;
     margin-bottom: 20px;
-    color: var(--text);
+    color: #ffffff;
 }
 
 .cta-card p {
-    max-width: 650px;
-    margin: 0 auto 40px;
-    color: var(--text-muted);
-    line-height: 1.8;
+    max-width: 640px;
+    margin: 0 auto 42px;
+    color: #b9cde8;
+    line-height: 1.75;
+    font-size: 1.05rem;
 }
 
 .cta-buttons {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: 18px;
+    gap: 16px;
     flex-wrap: wrap;
 }
 
-.cta-buttons .btn-primary,
+/* No painel escuro, o botão secundário é vidro claro */
 .cta-buttons .btn-secondary {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    width: auto;
-    padding: 16px 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(150, 200, 255, 0.4);
+    color: #ffffff;
 }
 
-/* RESPONSIVO */
+.cta-buttons .btn-secondary:hover {
+    border-color: #14e0c8;
+    color: #14e0c8;
+}
+
 @media (max-width: 768px) {
+    .cta {
+        margin-top: 70px;
+    }
+
     .cta-card {
         padding: 60px 24px;
+        border-radius: 26px;
     }
 }
 
 @media (max-width: 500px) {
     .cta {
-        margin: 80px 16px;
-        padding: 0;
+        padding: 0 16px;
     }
 
     .cta-buttons {
         flex-direction: column;
-    }
-
-    .cta-buttons .btn-primary,
-    .cta-buttons .btn-secondary {
-        width: 100%;
-        justify-content: center;
+        align-items: stretch;
     }
 }
