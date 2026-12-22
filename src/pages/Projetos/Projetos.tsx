@@ -99,6 +99,10 @@ export const Projetos = () => {
                             <img
                                 src={projeto.imagem}
                                 alt={projeto.titulo}
+                                loading="lazy"
+                                decoding="async"
+                                width={800}
+                                height={450}
                             />
                             <div className="project-overlay" aria-hidden="true">
                                 <span className="project-overlay-title">{projeto.titulo}</span>

@@ -26,8 +26,7 @@
 .bg-blob {
     position: absolute;
     border-radius: 50%;
-    filter: blur(90px);
-    will-change: transform;
+    /* sem filter:blur — o gradiente radial já é suave e blur gigante custa pintura */
 }
 
 .bg-blob--teal {
@@ -100,7 +99,6 @@
     opacity: 0;
     animation: particle-float var(--particle-duration, 18s) ease-in-out
         var(--particle-delay, 0s) infinite;
-    will-change: transform, opacity;
 }
 
 @keyframes particle-float {
@@ -593,8 +591,13 @@
         display: none;
     }
 
+    /* mobile: metade das partículas e blobs menores */
+    .bg-particle:nth-child(even) {
+        display: none;
+    }
     .bg-blob {
-        filter: blur(70px);
+        min-width: 260px;
+        min-height: 260px;
     }
 }
 
@@ -624,4 +627,10 @@
     .spotlight::after {
         display: none;
     }
+}
+
+/* Aba oculta: pausa o overlay (classe aplicada pelo BackgroundOverlay) */
+.bg-overlay.is-paused .bg-blob,
+.bg-overlay.is-paused .bg-particle {
+    animation-play-state: paused;
 }

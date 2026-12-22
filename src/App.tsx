@@ -1,14 +1,16 @@
+import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import "./App.css";
 import "./animations.css";
 import { BackgroundOverlay } from "./Components/BackgroundOverlay/BackgroundOverlay";
 import { Home } from "./pages/Home/Home";
-import { Projetos } from "./pages/Projetos/Projetos";
 import { Header } from "./Components/Header/Header";
-import Servicos from "./pages/Servicos/Servicos";
-import { Contacto } from "./pages/Contato/Contato";
 import { Footer } from "./Components/Footer/Footer";
 
+
+const Projetos = lazy(() => import("./pages/Projetos/Projetos").then(m => ({ default: m.Projetos })));
+const Servicos = lazy(() => import("./pages/Servicos/Servicos"));
+const Contacto = lazy(() => import("./pages/Contato/Contato").then(m => ({ default: m.Contacto })));
 
 function App() {
     return (
@@ -16,12 +18,14 @@ function App() {
     <BackgroundOverlay />
     <div className="app-content">
     <Header />
+        <Suspense fallback={null}>
         <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/projetos" element={<Projetos />} />
             <Route path="/servicos" element={<Servicos />} />
             <Route path="/contato" element={<Contacto />} />
         </Routes>
+        </Suspense>
         <Footer />
     </div>
         </>

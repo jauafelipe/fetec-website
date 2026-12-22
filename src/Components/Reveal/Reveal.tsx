@@ -68,12 +68,17 @@ export const Reveal = ({
         return () => window.clearTimeout(timer);
     }, [visible, settled, delay]);
 
+    const frame = useRef(0);
     const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
-        if (!spotlight) return;
+        if (!spotlight || frame.current) return;
         const el = event.currentTarget;
-        const rect = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${event.clientX - rect.left}px`);
-        el.style.setProperty("--my", `${event.clientY - rect.top}px`);
+        const { clientX, clientY } = event;
+        frame.current = requestAnimationFrame(() => {
+            frame.current = 0;
+            const rect = el.getBoundingClientRect();
+            el.style.setProperty("--mx", `${clientX - rect.left}px`);
+            el.style.setProperty("--my", `${clientY - rect.top}px`);
+        });
     };
 
     const classes = [

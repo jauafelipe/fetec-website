@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 
 /* Partículas leves em CSS puro: posições/tampos fixos (determinísticos),
    só transform/opacity animados — custo de pintura mínimo. */
@@ -24,8 +24,15 @@ const PARTICLES = [
  * grade sutil e partículas flutuando. Fica atrás de tudo
  * (z-index 0, pointer-events none) e não atrapalha a leitura.
  */
-export const BackgroundOverlay = () => (
-    <div className="bg-overlay" aria-hidden="true">
+export const BackgroundOverlay = () => {
+    const [paused, setPaused] = useState(false);
+    useEffect(() => {
+        const onVisibility = () => setPaused(document.hidden);
+        document.addEventListener("visibilitychange", onVisibility);
+        return () => document.removeEventListener("visibilitychange", onVisibility);
+    }, []);
+    return (
+    <div className={`bg-overlay${paused ? " is-paused" : ""}`} aria-hidden="true">
         <div className="bg-blob bg-blob--teal" />
         <div className="bg-blob bg-blob--blue" />
         <div className="bg-blob bg-blob--deep" />
@@ -47,4 +54,5 @@ export const BackgroundOverlay = () => (
             />
         ))}
     </div>
-);
+    );
+};
