@@ -1,4 +1,5 @@
 import "./Services.css";
+import { Reveal } from "../Reveal/Reveal";
 import {
     FaLaptopCode,
     FaShoppingCart,
@@ -45,7 +46,7 @@ export const Services = () => {
     return (
         <section className="services">
 
-            <div className="services-header">
+            <Reveal className="services-header">
                 <span>NOSSOS SERVIÇOS</span>
 
                 <h2>
@@ -56,12 +57,12 @@ export const Services = () => {
                     Desenvolvemos soluções digitais modernas, com foco em desempenho,
                     design e resultados para sua empresa.
                 </p>
-            </div>
+            </Reveal>
 
             <div className="services-grid">
 
                 {services.map((service, index) => (
-                    <div className="service-card" key={index}>
+                    <Reveal className="service-card" key={index} delay={index * 90} spotlight>
 
                         <div className="service-icon">
                             {service.icon}
@@ -71,7 +72,7 @@ export const Services = () => {
 
                         <p>{service.desc}</p>
 
-                    </div>
+                    </Reveal>
                 ))}
 
             </div>

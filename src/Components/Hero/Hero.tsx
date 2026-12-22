@@ -1,11 +1,12 @@
 import { Link } from "react-router-dom";
 import "./Hero.css";
+import { Reveal } from "../Reveal/Reveal";
 import { FaArrowRight } from "react-icons/fa6";
 
 export const Hero = () => {
     return (
         <section className="hero">
-            <div className="hero-content">
+            <Reveal className="hero-content">
             
 
                 <span className="hero-badge">
@@ -57,15 +58,15 @@ export const Hero = () => {
 
                 </div>
 
-            </div>
+            </Reveal>
 
-            <div className="hero-image">
+            <Reveal className="hero-image" delay={180}>
 
                 <div className="circle"></div>
 
                 <img src="/logo.svg" alt="Logo" />
 
-            </div>
+            </Reveal>
 
         </section>
     );

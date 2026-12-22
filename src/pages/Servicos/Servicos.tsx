@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Servicos.css";
+import { Reveal } from "../../Components/Reveal/Reveal";
 import {
     FaLaptopCode,
     FaShoppingCart,
@@ -49,7 +50,7 @@ export default function Servicos() {
 
         <main className="services-page">
 
-            <section className="services-hero">
+            <Reveal as="section" className="services-hero">
 
                 <span>NOSSOS SERVIÇOS</span>
 
@@ -68,15 +69,14 @@ export default function Servicos() {
                     Solicitar orçamento
                     <FaArrowRight />
                 </Link>
-              
 
-            </section>
+            </Reveal>
 
             <section className="services-grid">
 
                 {services.map((service, index) => (
 
-                    <article className="service-card" key={index}>
+                    <Reveal as="article" className="service-card" key={index} delay={index * 90} spotlight>
 
                         <div className="icon">
 
@@ -88,42 +88,42 @@ export default function Servicos() {
 
                         <p>{service.desc}</p>
 
-                    </article>
+                    </Reveal>
 
                 ))}
             </section>
 
             <section className="workflow">
 
-                <h2>Como trabalhamos</h2>
+                <Reveal as="h2">Como trabalhamos</Reveal>
 
                 <div className="steps">
 
-                    <div>
+                    <Reveal delay={0} spotlight>
                         <span>01</span>
                         <h3>Planejamento</h3>
-                    </div>
+                    </Reveal>
 
-                    <div>
+                    <Reveal delay={90} spotlight>
                         <span>02</span>
                         <h3>Design</h3>
-                    </div>
+                    </Reveal>
 
-                    <div>
+                    <Reveal delay={180} spotlight>
                         <span>03</span>
                         <h3>Desenvolvimento</h3>
-                    </div>
+                    </Reveal>
 
-                    <div>
+                    <Reveal delay={270} spotlight>
                         <span>04</span>
                         <h3>Entrega</h3>
-                    </div>
+                    </Reveal>
 
                 </div>
 
             </section>
 
-            <section className="cta-service">
+            <Reveal as="section" className="cta-service" spotlight>
 
                 <h2>Pronto para tirar sua ideia do papel?</h2>
 
@@ -141,7 +141,7 @@ export default function Servicos() {
                     <FaArrowRight />
                 </a>
 
-            </section>
+            </Reveal>
 
         </main>
 

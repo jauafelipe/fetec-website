@@ -1,12 +1,13 @@
 import { Link } from "react-router-dom";
 import "./Cta.css";
+import { Reveal } from "../Reveal/Reveal";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa6";
 
 export const Cta = () => {
     return (
         <section className="cta">
 
-            <div className="cta-card">
+            <Reveal className="cta-card" spotlight>
 
                 <span className="cta-badge">
                     Vamos conversar
@@ -43,7 +44,7 @@ export const Cta = () => {
 
                 </div>
 
-            </div>
+            </Reveal>
 
         </section>
     );

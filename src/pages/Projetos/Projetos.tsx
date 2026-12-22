@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Projetos.css";
+import { Reveal } from "../../Components/Reveal/Reveal";
 import { FaArrowRight } from "react-icons/fa6";
 
 const projetos = [
@@ -75,7 +76,7 @@ export const Projetos = () => {
     return (
         <section className="projects">
 
-            <div className="projects-header">
+            <Reveal className="projects-header">
 
                 <span>PORTFÓLIO</span>
 
@@ -86,18 +87,26 @@ export const Projetos = () => {
                     entregar em cada projeto.
                 </p>
 
-            </div>
+            </Reveal>
 
             <div className="projects-grid">
 
                 {projetos.map((projeto, index) => (
 
-                    <div className="project-card" key={index}>
+                    <Reveal className="project-card" key={index} delay={(index % 3) * 90} spotlight>
 
-                        <img
-                            src={projeto.imagem}
-                            alt={projeto.titulo}
-                        />
+                        <div className="project-media">
+                            <img
+                                src={projeto.imagem}
+                                alt={projeto.titulo}
+                            />
+                            <div className="project-overlay" aria-hidden="true">
+                                <span className="project-overlay-title">{projeto.titulo}</span>
+                                <span className="project-overlay-arrow">
+                                    <FaArrowRight />
+                                </span>
+                            </div>
+                        </div>
 
                         <div className="project-content">
 
@@ -115,7 +124,7 @@ export const Projetos = () => {
 
                         </div>
 
-                    </div>
+                    </Reveal>
 
                 ))}
 

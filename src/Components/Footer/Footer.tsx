@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import "./Footer.css";
+import { Reveal } from "../Reveal/Reveal";
 import {
     FaInstagram,
     FaWhatsapp,
@@ -11,7 +12,7 @@ export const Footer = () => {
     return (
         <footer className="footer">
 
-            <div className="footer-container">
+            <Reveal className="footer-container">
 
                 {/* Empresa */}
                 <div className="footer-brand">
@@ -68,7 +69,7 @@ export const Footer = () => {
 
                 </div>
 
-            </div>
+            </Reveal>
 
             <div className="footer-bottom">
 

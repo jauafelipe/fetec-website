@@ -1,4 +1,5 @@
 import './Contato.css';
+import { Reveal } from '../../Components/Reveal/Reveal';
 
 import { useState, useRef, type FormEvent, type ChangeEvent } from 'react';
 import emailjs from '@emailjs/browser';
@@ -178,18 +179,18 @@ export const Contacto = () => {
     <section className="contact-section">
       <div className="contact-container">
         {/* Header */}
-        <div className="contact-header">
+        <Reveal className="contact-header">
           <span className="contact-badge">💬 Vamos conversar</span>
           <h1>Entre em <span>Contato</span></h1>
           <p>
             Tem um projeto em mente, precisa de um orçamento ou quer trocar uma ideia sobre desenvolvimento? Mande uma mensagem!
           </p>
-        </div>
+        </Reveal>
 
         <div className="contact-content">
           {/* Informações à Esquerda */}
           <div className="contact-info">
-            <div className="info-card">
+            <Reveal className="info-card" delay={0} spotlight>
               <div className="info-icon">
                 <FaWhatsapp />
               </div>
@@ -200,9 +201,9 @@ export const Contacto = () => {
                   +55 (85) 99124-8809
                 </a>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="info-card">
+            <Reveal className="info-card" delay={90} spotlight>
               <div className="info-icon">
                 <FaEnvelope />
               </div>
@@ -211,9 +212,9 @@ export const Contacto = () => {
                 <p>Para propostas e detalhes técnicos</p>
                 <a href="mailto:fefodev@gmail.com">fefodev@gmail.com</a>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="info-card">
+            <Reveal className="info-card" delay={180} spotlight>
               <div className="info-icon">
                 <FaMapMarkerAlt />
               </div>
@@ -222,10 +223,10 @@ export const Contacto = () => {
                 <p>Atendimento remoto para todo o Brasil</p>
                 <span>Aquiraz / Fortaleza - CE</span>
               </div>
-            </div>
+            </Reveal>
 
             {/* Redes Sociais */}
-            <div className="social-links">
+            <Reveal className="social-links" delay={270} spotlight>
               <h3>Redes Sociais</h3>
               <div className="social-icons">
                 <a href="https://github.com/jauafelipe" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
@@ -238,10 +239,11 @@ export const Contacto = () => {
                   <FaInstagram />
                 </a>
               </div>
-            </div>
+            </Reveal>
           </div>
 
           {/* Formulário de Envio (Direita) */}
+          <Reveal className="contact-form-wrap" delay={120}>
           <form ref={formRef} className="contact-form" onSubmit={handleSubmit}>
             
             {/* Mensagem de Feedback (Sucesso / Erro) */}
@@ -313,6 +315,7 @@ export const Contacto = () => {
               {!loading && <FaPaperPlane />}
             </button>
           </form>
+          </Reveal>
         </div>
       </div>
     </section>
