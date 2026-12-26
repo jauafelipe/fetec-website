@@ -39,12 +39,17 @@
 
 .services-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    /* min(..., 100%) impede o mínimo de 320px de estourar telas estreitas */
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 26px;
+    width: 100%;
+    min-width: 0;
 }
 
 .service-card {
     position: relative;
+    min-width: 0;
+    overflow-wrap: break-word;
     background: var(--card-gradient), var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 22px;
@@ -116,26 +121,73 @@
     }
 
     .services-header {
-        margin-bottom: 46px;
+        margin-bottom: 40px;
+    }
+
+    .services-header h2 {
+        font-size: clamp(1.9rem, 8vw, 2.4rem);
+    }
+
+    .services-header p {
+        font-size: 1rem;
+    }
+
+    .services-grid {
+        gap: 20px;
     }
 
     .service-card {
-        padding: 30px 26px;
+        padding: 28px 24px;
+    }
+
+    /* Sem hover no toque: card não sobe ao tocar/rolar
+       (especificidade p/ vencer o hover do animations.css) */
+    .services .reveal.is-visible.service-card:hover {
+        transform: none;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Celular: um card por linha, ocupando a largura toda */
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
     }
 }
 
 @media (max-width: 500px) {
     .services {
-        padding-inline: 16px;
+        padding: 44px 16px 16px;
     }
 
-    .services-grid {
-        grid-template-columns: 1fr;
+    .services-header span {
+        letter-spacing: 1.8px;
+        font-size: 0.72rem;
+    }
+
+    .service-card {
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .service-card h3 {
+        font-size: 1.18rem;
     }
 
     .service-icon {
-        width: 56px;
-        height: 56px;
-        font-size: 24px;
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+}
+
+@media (max-width: 360px) {
+    .services {
+        padding-inline: 12px;
+    }
+
+    .service-card {
+        padding: 20px 16px;
     }
 }

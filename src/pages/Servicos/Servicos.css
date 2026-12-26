@@ -51,12 +51,17 @@
     margin: auto;
     padding: 10px 24px 40px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    /* min(..., 100%) impede o mínimo de 320px de estourar telas estreitas */
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
     gap: 26px;
+    width: 100%;
+    min-width: 0;
 }
 
 .services-page .service-card {
     position: relative;
+    min-width: 0;
+    overflow-wrap: break-word;
     padding: 36px 32px;
     border-radius: 22px;
     background: var(--card-gradient), var(--bg-card);
@@ -143,6 +148,8 @@
 
 .steps > div {
     position: relative;
+    min-width: 0;
+    overflow-wrap: break-word;
     background: var(--card-gradient), var(--bg-card);
     border: 1px solid var(--border-color);
     border-radius: 20px;
@@ -183,6 +190,9 @@
 .cta-service {
     position: relative;
     overflow: hidden;
+    /* respiro lateral em qualquer largura (antes encostava nas bordas
+       entre ~769px e 1280px, cortando o raio do painel) */
+    width: calc(100% - 48px);
     max-width: 1252px;
     margin: 90px auto 0;
     padding: 80px 32px;
@@ -230,17 +240,66 @@
 
 @media (max-width: 768px) {
     .services-hero {
-        padding: 150px 20px 70px;
+        padding: 130px 20px 56px;
+    }
+
+    .services-hero h1 {
+        font-size: clamp(2.2rem, 10vw, 3rem);
+    }
+
+    .services-hero p {
+        font-size: 1rem;
+    }
+
+    .services-page .services-grid {
+        padding-inline: 20px;
+        gap: 20px;
+    }
+
+    .services-page .service-card {
+        padding: 28px 24px;
+    }
+
+    /* Sem hover no toque: card não sobe ao tocar/rolar
+       (especificidade p/ vencer o hover do animations.css) */
+    .services-page .reveal.is-visible.service-card:hover,
+    .services-page .steps > .reveal.is-visible:hover {
+        transform: none;
     }
 
     .workflow {
-        padding: 70px 20px 10px;
+        padding: 64px 20px 10px;
+    }
+
+    .workflow h2 {
+        margin-bottom: 40px;
     }
 
     .cta-service {
-        margin: 70px 16px 0;
-        padding: 58px 24px;
+        width: calc(100% - 32px);
+        margin-top: 70px;
+        padding: 52px 24px;
         border-radius: 26px;
+    }
+}
+
+@media (max-width: 640px) {
+    /* Celular: um card por linha, ocupando a largura toda */
+    .services-page .services-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .steps {
+        gap: 16px;
+    }
+
+    .steps > div {
+        padding: 28px 18px;
+    }
+
+    .steps h3 {
+        font-size: 1.05rem;
     }
 }
 
@@ -251,17 +310,69 @@
 }
 
 @media (max-width: 500px) {
+    .services-hero {
+        padding: 118px 16px 44px;
+    }
+
+    .services-hero > span {
+        letter-spacing: 1.8px;
+        font-size: 0.72rem;
+    }
+
     .services-page .services-grid {
-        grid-template-columns: 1fr;
         padding-inline: 16px;
     }
 
     .services-page .service-card {
-        padding: 30px 26px;
+        padding: 24px 20px;
+        border-radius: 18px;
+    }
+
+    .services-page .service-card h2 {
+        font-size: 1.18rem;
+    }
+
+    .services-page .icon {
+        width: 52px;
+        height: 52px;
+        font-size: 22px;
+        margin-bottom: 18px;
+    }
+
+    .workflow {
+        padding-inline: 16px;
+    }
+
+    .cta-service {
+        padding: 44px 20px;
+    }
+
+    .cta-service h2 {
+        font-size: clamp(1.7rem, 8vw, 2.2rem);
     }
 
     .services-hero .btn-primary,
     .cta-service .btn-primary {
         width: 100%;
+        max-width: 340px;
+        justify-content: center;
+        text-align: center;
+    }
+}
+
+@media (max-width: 360px) {
+    .services-hero,
+    .services-page .services-grid,
+    .workflow {
+        padding-inline: 12px;
+    }
+
+    .services-page .service-card {
+        padding: 20px 16px;
+    }
+
+    .cta-service {
+        width: calc(100% - 24px);
+        padding-inline: 16px;
     }
 }
